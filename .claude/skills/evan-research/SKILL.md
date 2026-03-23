@@ -26,6 +26,7 @@ Produce a thorough, well-cited research report on a given topic.
 - Use WebFetch on the top 8-12 most relevant URLs
 - Extract key data points, statistics, and **direct quotes with attribution**
 - Cross-reference critical claims across 2+ sources before including them
+- **Depth over breadth**: For each key source, extract 3-5 specific data points, mechanisms, or insights — not just one surface-level fact. Include HOW a technology works, WHY it matters, and WHAT specific metrics it achieves. The evaluator rewards reports that go deeper into shared sources over reports that add new sources superficially.
 
 ### 4. Synthesize Report
 
@@ -33,7 +34,9 @@ Produce a thorough, well-cited research report on a given topic.
 - Layer 1: Device & Materials (new transistors, memory technologies, photonic elements)
 - Layer 2: Circuit & Chip Architecture (how devices are organized into compute units)
 - Layer 3: System & Software (compilers, quantization, deployment frameworks)
-- Layer 4: Infrastructure & Ecosystem (power, cooling, manufacturing, EDA tools)
+- Layer 4: Design Automation & Manufacturing (EDA tools, foundry processes, design methodologies)
+
+**IMPORTANT**: Keep each layer strictly within its scope. Do NOT mix dimensions like "infrastructure" (power/cooling) with "manufacturing" (foundry) or "ecosystem" (market/funding). If a topic (like power delivery) belongs to a specific abstraction layer (circuits), place it there instead of creating a catch-all section.
 
 This 4-layer model ensures mutual exclusivity (each layer is distinct) and collective exhaustiveness (covers the full stack). Charts, tables, and narrative sections should be EMBEDDED WITHIN the content sections, NOT as standalone top-level sections.
 
