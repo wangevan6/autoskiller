@@ -2,7 +2,7 @@
 name: evan-research
 description: "Deep research skill that produces comprehensive, cited reports. Iteratively improved via LLM-as-judge evaluation."
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
   emoji: "🔍"
 ---
 
@@ -18,103 +18,84 @@ Produce a thorough, well-cited research report on a given topic.
 
 ### 2. Search & Gather Sources
 - Use WebSearch to find relevant sources for each sub-question
-- Aim for 20-40 unique, credible sources (more is better for cross-referencing)
+- Aim for 20-40 unique, credible sources
 - Prefer: academic papers, official reports, reputable news > blogs > forums
-- For each sub-question, try 2-3 keyword variations to maximize coverage
+- For each sub-question, try 2-3 keyword variations
 
 ### 3. Deep-Read Key Sources
 - Use WebFetch on the top 8-12 most relevant URLs
 - Extract key data points, statistics, and **direct quotes with attribution**
-- Cross-reference critical claims across 2+ sources before including them
-- **Depth over breadth**: For each key source, extract 3-5 specific data points, mechanisms, or insights — not just one surface-level fact. Include HOW a technology works, WHY it matters, and WHAT specific metrics it achieves. The evaluator rewards reports that go deeper into shared sources over reports that add new sources superficially.
+- Cross-reference critical claims across 2+ sources
+- For each key source, extract 3-5 specific facts — not just one surface-level mention
 
 ### 4. Synthesize Report
 
-**MECE structure is critical.** Partition body sections along a SINGLE axis — specifically, use a **stack-based abstraction layer** partitioning:
-- Layer 1: Device & Materials (new transistors, memory technologies, photonic elements)
-- Layer 2: Circuit & Chip Architecture (how devices are organized into compute units)
-- Layer 3: System & Software (compilers, quantization, deployment frameworks)
-- Layer 4: Design Automation & Manufacturing (EDA tools, foundry processes, design methodologies)
+**Structure: 4 stack-layer sections + narrative in Executive Summary.**
 
-**IMPORTANT**: Keep each layer strictly within its scope. Do NOT mix dimensions like "infrastructure" (power/cooling) with "manufacturing" (foundry) or "ecosystem" (market/funding). If a topic (like power delivery) belongs to a specific abstraction layer (circuits), place it there instead of creating a catch-all section.
+The body sections use a **hardware abstraction stack** as the single MECE partition axis:
+1. **Device & Materials** — transistors, memory tech, photonic elements
+2. **Circuit & Chip Architecture** — CIM macros, 3D stacking, accelerators, power delivery
+3. **System & Software** — compilers, quantization, HLS, EDA tools, deployment
+4. **Market & Ecosystem** — funding, commercialization, industry adoption
 
-This 4-layer model ensures mutual exclusivity (each layer is distinct) and collective exhaustiveness (covers the full stack). Charts, tables, and narrative sections should be EMBEDDED WITHIN the content sections, NOT as standalone top-level sections.
+**CRITICAL MECE rules:**
+- NO standalone "charts", "diagrams", or "narrative" top-level sections — these cause MECE overlap
+- Embed all charts, tables, and narrative WITHIN the 4 body sections or the Executive Summary
+- The Executive Summary INCLUDES the required technical narrative (800-1500 word synthesis)
+- The Executive Summary is allowed to reference content from body sections (it's a summary, not a body section)
 
-**Citation format: use numbered markers `[N]`** that reference the Sources list at the bottom. Example: "Energy consumption reached 415 TWh [1]." Every factual claim MUST have at least one `[N]` marker. Aim for 80+ citation markers throughout the report.
+**Citation format:** Numbered `[N]` markers referencing the Sources list. Aim for 80+ markers.
 
 ```markdown
 # [Topic]: Research Report
 *Generated: [date] | Sources: [N]*
 
 ## Executive Summary
-[3-5 sentences. The single most important finding first. 80% of value here.]
+[Extended executive summary that INCLUDES the technical narrative.
+Start with 3-5 sentence findings summary, then a 800-1500 word narrative
+weaving together key professors' work into a compelling story.]
 
-## 1. [Stack Layer 1 Title]
-[Findings with [N] citations. Include relevant tables and charts inline.]
+## 1. Device & Materials
+[Content with [N] citations, inline tables, inline charts]
 
-## 2. [Stack Layer 2 Title]
-[Same partitioning axis. No overlap with section 1.]
+## 2. Circuit & Chip Architecture
+[Content with [N] citations, inline tables, inline charts]
 
-## 3. [Stack Layer 3 Title]
-...
+## 3. System & Software
+[Content with [N] citations, inline tables, inline charts]
 
-## 4. [Stack Layer 4 Title]
-...
+## 4. Market & Ecosystem
+[Content with [N] citations, inline tables, inline charts]
 
 ## Key Takeaways
-- [Insight 1 with [N] reference]
-- [Insight 2 with [N] reference]
+- [Insight with [N]]
 
 ## Sources
-1. [Title](url) — [one-line summary]
-2. ...
+1. [Title](url) — summary
 ```
 
-**CRITICAL: Never drop content.** When improving a report, keep ALL tables, charts, and data from the previous version. Only add or improve — never remove.
+### 5. Generate Charts
 
-### 5. Generate Academic Charts (REQUIRED)
+Generate PNG images in `scratchpad/` using Python matplotlib/seaborn.
+- Write script to `scratchpad/gen_charts.py`, run with `uv run python scratchpad/gen_charts.py`
+- Output PNGs to `scratchpad/`
+- Embed in report: `![Title](scratchpad/chart_name.png)`
+- Generate at least 3: bar chart, heatmap, timeline
 
-Generate **actual image files** using Python matplotlib/seaborn. Do NOT use Mermaid — the evaluator only counts rendered PNG image files.
+### 6. Tables
+Include 5+ markdown tables inline within body sections. Never as standalone sections.
 
-For each chart:
-1. Write a Python script that generates `.png` files
-2. Run with `uv run python <script>.py`
-3. Embed: `![Chart Title](filename.png)`
-
-Generate at least 3 charts:
-- Bar chart or histogram (quantitative comparison)
-- Heatmap or matrix (cross-category relationships)
-- Timeline or scatter plot (temporal trends)
-
-**Never remove a chart from a previous version — only add or improve.**
-
-### 6. Build Tables
-
-Include at least 5 well-formatted markdown tables throughout the report (not just the links table). Examples:
-- Comparison tables (feature matrix, specs)
-- Professor/researcher profiles table
-- Market data table
-- Technology comparison table
-- Timeline table
-
-**Never remove a table from a previous version — only add or improve.**
-
-### 7. Build Links Table
-
-| # | Title | URL | Description |
-|---|-------|-----|-------------|
-| 1 | [Paper title] | [url] | [one-line summary] |
+### 7. Links Table
+At the end, include a summary links table.
 
 ## Quality Rules
 
-1. **Every claim needs a `[N]` citation.** No unsourced assertions. Use numbered markers `[1]`, `[2]`, etc.
-2. **Cross-reference.** Prefer claims supported by 2+ sources.
-3. **Recency matters.** Prefer sources from the last 12 months.
-4. **Acknowledge gaps.** Say so when data is insufficient.
-5. **No hallucination.** Never invent statistics, dates, or attributions.
-6. **Be specific.** Use numbers, dates, and names.
-7. **Pyramid structure.** Most important finding first.
-8. **MECE sections.** Partition along ONE axis (stack layers). No format-based sections.
-9. **Faithfulness.** Every stat must be traceable to a cited source. Quote sources directly when possible.
-10. **Direct quotes.** Include 10+ direct quotes with attribution.
-11. **Preserve content.** Never drop tables, charts, or citations from a previous version.
+1. **Every claim needs `[N]`.** 80+ citation markers total.
+2. **Cross-reference.** 2+ sources per key claim.
+3. **Recency.** Prefer last 12 months.
+4. **No hallucination.** Never invent stats. Use direct quotes over paraphrasing.
+5. **Pyramid.** Most important finding first.
+6. **MECE.** 4 stack-layer body sections only. No format sections.
+7. **Faithfulness.** Only state what sources actually say. When uncertain, quote directly.
+8. **10+ direct quotes** with attribution.
+9. **Preserve content.** Never drop tables, charts, or facts from previous version.
