@@ -21,3 +21,6 @@ dev/
 
 # Results file
 results.tsv
+
+# Generated reports (untracked, survives git reset)
+report_*.md
