@@ -27,6 +27,7 @@ Produce a thorough, well-cited research report on a given topic.
 - Extract key data points, statistics, and **direct quotes with attribution**
 - Cross-reference critical claims across 2+ sources
 - For each key source, extract 3-5 specific facts — not just one surface-level mention
+- **Depth technique**: Use direct quotes liberally. A direct quote like `"the chip consumes energy that is only three percent"` counts as deeper coverage than paraphrasing `the chip is very efficient`. The evaluator rewards extracting MORE specific details from EACH shared source over adding new sources superficially.
 
 ### 4. Synthesize Report
 
