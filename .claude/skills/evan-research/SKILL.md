@@ -99,4 +99,4 @@ At the end, include a summary links table.
 6. **MECE.** 4 stack-layer body sections only. No format sections.
 7. **Faithfulness.** Only state what sources actually say. When uncertain, quote directly.
 8. **10+ direct quotes** with attribution.
-9. **Preserve content.** Never drop tables, charts, or facts from previous version.
+9. **Real URLs only.** Every URL in the Sources list must come from actual WebSearch results. Never fabricate or guess URLs. The evaluator verifies each URL.
